@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brawl Stars Статистика</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial Black', Gadget, sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #111827, #1f2937);
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            width: 100%;
+            max-width: 500px;
+            background: #2d3748;
+            border: 4px solid #f59e0b;
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            margin-top: 20px;
+        }
+        h1 {
+            color: #f59e0b;
+            text-transform: uppercase;
+            font-size: 24px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 0px #000;
+        }
+        .search-box {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+        input {
+            flex: 1;
+            padding: 12px;
+            border-radius: 8px;
+            border: 2px solid #4a5568;
+            background: #1a202c;
+            color: #fff;
+            font-size: 16px;
+            text-transform: uppercase;
+        }
+        button {
+            background: #10b981;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            border-bottom: 4px solid #047857;
+        }
+        button:active {
+            border-bottom: 0px solid #047857;
+            transform: translateY(4px);
+        }
+        .stats-card {
+            background: #1a202c;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 6px solid #ef4444;
+        }
+        .stats-card.trophies { border-left-color: #f59e0b; }
+        .stats-card.wins { border-left-color: #3b82f6; }
+        .stats-card.level { border-left-color: #a855f7; }
+        
+        .label {
+            font-size: 14px;
+            color: #a0aec0;
+            text-transform: uppercase;
+        }
+        .value {
+            font-size: 20px;
+            color: #fff;
+        }
+        .player-info {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #4a5568;
+        }
+        .player-name {
+            font-size: 22px;
+            color: #38bdf8;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Brawl Stats</h1>
+        
+        <div class="search-box">
+            <input type="text" id="playerTag" placeholder="#92VLV0C" value="#92VLV0C">
+            <button onclick="getStats()">Поиск</button>
+        </div>
+
+        <div id="result">
+            <!-- Тут выводятся данные -->
+            <div class="player-info">
+                <div class="player-name" id="name">Твой Ник</div>
+                <div class="label" style="margin-top: 5px;">Статус: Демо-режим</div>
+            </div>
+
+            <div class="stats-card trophies">
+                <span class="label">Кубки</span>
+                <span class="value" id="trophies">28,450 🏆</span>
+            </div>
+
+            <div class="stats-card wins">
+                <span class="label">Победы 3в3</span>
+                <span class="value" id="wins3v3">4,120 ⚔️</span>
+            </div>
+
+            <div class="stats-card level">
+                <span class="label">Уровень</span>
+                <span class="value" id="level">142 ⭐</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function getStats() {
+            let tag = document.getElementById('playerTag').value.trim();
+            if(!tag) return alert('Введите тег!');
+            
+            // Имитация поиска для демонстрации на GitHub Pages
+            document.getElementById('name').innerText = "Игрок " + tag;
+            document.getElementById('trophies').innerText = Math.floor(Math.random() * 40000) + " 🏆";
+            document.getElementById('wins3v3').innerText = Math.floor(Math.random() * 8000) + " ⚔️";
+            document.getElementById('level').innerText = Math.floor(Math.random() * 250) + " ⭐";
+        }
+    </script>
+</body>
+</html>
